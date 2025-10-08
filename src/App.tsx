@@ -1,14 +1,19 @@
-import { useState, useCallback, memo } from "react";
-import { useFetch } from "./hooks/useFetch";
+import { useState, useCallback, memo, useMemo } from "react";
+import { useFetch, type CSVRow } from "./hooks/useFetch";
+import Header from "./Header";
+import Modal from "./Modal";
 import "./App.css";
 
 const url = "./genes_human.csv";
+const columnsToRemove = 2;
 interface CSVDisplayProps {
-  filePath?: string;
+  url?: string;
 }
 
 const App: React.FC<CSVDisplayProps> = () => {
   const [pageSize] = useState(20);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRowData, setSelectedRowData] = useState<CSVRow | null>(null);
   const {
     data,
     headers,
@@ -26,6 +31,24 @@ const App: React.FC<CSVDisplayProps> = () => {
     },
     [loadPage, pageSize]
   );
+
+  const { filteredHeaders, filteredData } = useMemo(() => {
+    if (headers.length <= columnsToRemove) {
+      return { filteredHeaders: [], filteredData: [] };
+    }
+
+    const filteredHeaders = headers.slice(0, headers.length - columnsToRemove);
+
+    // More efficient: create the filtered data in one pass
+    const filteredData = data.map((row) => {
+      return filteredHeaders.reduce((acc, header) => {
+        acc[header] = row[header];
+        return acc;
+      }, {} as CSVRow);
+    });
+
+    return { filteredHeaders, filteredData };
+  }, [data, headers]);
 
   if (loading && data.length === 0) {
     return (
@@ -73,35 +96,27 @@ const App: React.FC<CSVDisplayProps> = () => {
     );
   }
 
+  const handleRowClick = (rowData: CSVRow) => {
+    setSelectedRowData(rowData);
+    setIsModalOpen(true);
+  };
+
   return (
     <div className="bg-white">
-      <header className="absolute inset-x-0 top-0 z-50">
-        <nav
-          aria-label="Global"
-          className="flex items-center justify-between p-6 lg:px-8 bg-gray-100"
-        >
-          <div className="flex lg:flex-1">
-            <a href="#" className="-m-1.5 p-1.5">
-              <span className="sr-only">DataVisyn</span>
-              <img alt="" src="./mygene.png" className="h-8 w-auto" />
-            </a>
-          </div>
-          <div className="flex lg:hidden"></div>
-
-          <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <a href="#" className="text-sm/6 font-semibold text-gray-900">
-              About <span aria-hidden="true">&rarr;</span>
-            </a>
-          </div>
-        </nav>
-      </header>
-      <h2>CSV Data ({totalRows.toLocaleString()} total rows)</h2>
+      <Header />
+      {isModalOpen && (
+        <Modal
+          data={selectedRowData}
+          show={isModalOpen}
+          setShow={setIsModalOpen}
+        />
+      )}
       <div className="relative isolate px-6 pt-14 lg:px-8">
-        <div className="relative overflow-x-auto">
-          <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-            <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+        <div className="relative overflow-x-auto shadow-lg rounded-lg">
+          <table className="w-full text-xs text-left rtl:text-right text-gray-500">
+            <thead className="text-xs text-gray-700 uppercase bg-blue-300 dark:bg-gray-700 dark:text-gray-400">
               <tr>
-                {headers.map((header: string, index: number) => (
+                {filteredHeaders.map((header: string, index: number) => (
                   <th scope="col" className="px-6 py-3" key={index}>
                     {header}
                   </th>
@@ -109,12 +124,13 @@ const App: React.FC<CSVDisplayProps> = () => {
               </tr>
             </thead>
             <tbody>
-              {data.map((row, rowIndex: number) => (
+              {filteredData.map((row, rowIndex: number) => (
                 <tr
+                  onClick={() => handleRowClick(row)}
                   key={rowIndex}
-                  className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200"
+                  className="bg-white border-b border-gray-200 hover:bg-gray-100 hover:cursor-pointer duration-500 transition-all"
                 >
-                  {headers.map((header: string, cellIndex: number) => (
+                  {filteredHeaders.map((header: string, cellIndex: number) => (
                     <td
                       key={cellIndex}
                       className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
@@ -128,8 +144,13 @@ const App: React.FC<CSVDisplayProps> = () => {
               ))}
             </tbody>
           </table>
-          <div>
+          <br />
+          <i>CSV Data ({totalRows.toLocaleString()} total rows)</i>
+          <div className="m-4 flex items-center justify-center gap-4 bg-white">
             <button
+              className={`${
+                currentPage === 1 ? "bg-gray-500 text-gray-300 cursor-text" : ""
+              }`}
               disabled={currentPage === 1}
               onClick={() => handlePageChange(currentPage - 1)}
             >
@@ -137,6 +158,9 @@ const App: React.FC<CSVDisplayProps> = () => {
             </button>
             <span> Page {currentPage} </span>
             <button
+              className={`${
+                currentPage === totalPages ? "bg-gray-500 text-gray-300" : ""
+              }`}
               disabled={currentPage === totalPages}
               onClick={() => handlePageChange(currentPage + 1)}
             >
