@@ -1,4 +1,4 @@
-// import { useMemo, useState } from "react";
+import { useState, useCallback, memo } from "react";
 import { useFetch } from "./hooks/useFetch";
 import "./App.css";
 
@@ -8,29 +8,26 @@ interface CSVDisplayProps {
 }
 
 const App: React.FC<CSVDisplayProps> = () => {
-  // const [, setSearchTerm] = useState<string>("");
-  const { data, headers, loading, error, refetch } = useFetch(url);
+  const [pageSize] = useState(20);
+  const {
+    data,
+    headers,
+    loading,
+    error,
+    totalRows,
+    loadPage,
+    currentPage,
+    totalPages,
+  } = useFetch(url, pageSize);
 
-  // const filteredData = useMemo(() => {
-  //   if (!searchTerm.trim()) return data;
+  const handlePageChange = useCallback(
+    async (newPage: number) => {
+      await loadPage(newPage, pageSize);
+    },
+    [loadPage, pageSize]
+  );
 
-  //   const lowercasedSearch = searchTerm.toLowerCase();
-  //   return data.filter((row) =>
-  //     Object.values(row).some((value) =>
-  //       String(value).toLowerCase().includes(lowercasedSearch)
-  //     )
-  //   );
-  // }, [data, searchTerm]);
-
-  // const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
-  //   setSearchTerm(e.target.value);
-  // };
-
-  const handleRetry = (): void => {
-    refetch();
-  };
-  // Loading State
-  if (loading) {
+  if (loading && data.length === 0) {
     return (
       <div role="status">
         <svg
@@ -54,22 +51,15 @@ const App: React.FC<CSVDisplayProps> = () => {
     );
   }
 
+  if (error) return <div>Error: {error}</div>;
+
   // Error State
   if (error) {
     return (
-      <div
-        style={{
-          padding: "20px",
-          color: "#d32f2f",
-          textAlign: "center",
-        }}
-      >
+      <div className="bg-red-600 p-4 rounded-md text-white">
         <h3>Error Loading Data</h3>
         <p>{error}</p>
         <p>Make sure the file exists at: {url}</p>
-        <button onClick={handleRetry} className="btn btn-primary">
-          Retry
-        </button>
       </div>
     );
   }
@@ -77,13 +67,7 @@ const App: React.FC<CSVDisplayProps> = () => {
   // Empty State
   if (data.length === 0) {
     return (
-      <div
-        style={{
-          textAlign: "center",
-          padding: "40px",
-          color: "#6c757d",
-        }}
-      >
+      <div className="bg-yellow-100 p-4 rounded-md text-yellow-800">
         No data found in the CSV file
       </div>
     );
@@ -111,7 +95,7 @@ const App: React.FC<CSVDisplayProps> = () => {
           </div>
         </nav>
       </header>
-
+      <h2>CSV Data ({totalRows.toLocaleString()} total rows)</h2>
       <div className="relative isolate px-6 pt-14 lg:px-8">
         <div className="relative overflow-x-auto">
           <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
@@ -144,10 +128,25 @@ const App: React.FC<CSVDisplayProps> = () => {
               ))}
             </tbody>
           </table>
+          <div>
+            <button
+              disabled={currentPage === 1}
+              onClick={() => handlePageChange(currentPage - 1)}
+            >
+              Previous
+            </button>
+            <span> Page {currentPage} </span>
+            <button
+              disabled={currentPage === totalPages}
+              onClick={() => handlePageChange(currentPage + 1)}
+            >
+              Next
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 };
 
-export default App;
+export default memo(App);
