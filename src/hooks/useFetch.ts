@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import Papa from "papaparse";
 
 export interface CSVRow {
-  [key: string]: string | number | boolean | null;
+  [key: string]: string | number | boolean;
 }
 
 interface UseCSVDataResult {
