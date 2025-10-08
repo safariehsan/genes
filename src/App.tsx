@@ -96,8 +96,8 @@ const App: React.FC<CSVDisplayProps> = () => {
     );
   }
 
-  const handleRowClick = (rowData: CSVRow) => {
-    setSelectedRowData(rowData);
+  const handleRowClick = (rowIndex: number) => {
+    setSelectedRowData(data[rowIndex]);
     setIsModalOpen(true);
   };
 
@@ -126,7 +126,7 @@ const App: React.FC<CSVDisplayProps> = () => {
             <tbody>
               {filteredData.map((row, rowIndex: number) => (
                 <tr
-                  onClick={() => handleRowClick(row)}
+                  onClick={() => handleRowClick(rowIndex)}
                   key={rowIndex}
                   className="bg-white border-b border-gray-200 hover:bg-gray-100 hover:cursor-pointer duration-500 transition-all"
                 >
