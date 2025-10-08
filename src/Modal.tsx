@@ -1,6 +1,7 @@
 import React from "react";
 import type { CSVRow } from "./hooks/useFetch";
-import Chart from "./Chart";
+// import Chart from "./Chart";
+import Vega from "./Vega";
 
 const Modal = ({
   data,
@@ -39,7 +40,8 @@ const Modal = ({
                 ))}
               </ul>
               <div className="w-full pl-4">
-                <Chart gene={data} />
+                {/* <Chart gene={data} /> */}
+                <Vega gene={data} />
               </div>
             </div>
           </div>

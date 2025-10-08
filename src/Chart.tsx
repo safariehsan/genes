@@ -25,17 +25,17 @@ const Chart = ({ gene }: { gene: CSVRow | null }) => {
     xAxis: {
       type: "category",
       name: "Chromosome",
-      data: [gene?.Chromosome],
+      data: [gene!["Chromosome"]],
     },
     yAxis: {
       type: "value",
-      name: "Genomic Start Position",
+      name: "Start",
     },
     series: [
       {
         type: "scatter",
         data: [dataPoint],
-        symbolSize: 20,
+        symbolSize: 30,
         itemStyle: {
           color: gene?.Biotype === "Protein Coding" ? "#3b82f6" : "#22c55e", // blue for coding
         },
