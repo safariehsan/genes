@@ -1,6 +1,94 @@
+// import { useMemo, useState } from "react";
+import { useFetch } from "./hooks/useFetch";
 import "./App.css";
 
-export default function App() {
+const url = "./genes_human.csv";
+interface CSVDisplayProps {
+  filePath?: string;
+}
+
+const App: React.FC<CSVDisplayProps> = () => {
+  // const [, setSearchTerm] = useState<string>("");
+  const { data, headers, loading, error, refetch } = useFetch(url);
+
+  // const filteredData = useMemo(() => {
+  //   if (!searchTerm.trim()) return data;
+
+  //   const lowercasedSearch = searchTerm.toLowerCase();
+  //   return data.filter((row) =>
+  //     Object.values(row).some((value) =>
+  //       String(value).toLowerCase().includes(lowercasedSearch)
+  //     )
+  //   );
+  // }, [data, searchTerm]);
+
+  // const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
+  //   setSearchTerm(e.target.value);
+  // };
+
+  const handleRetry = (): void => {
+    refetch();
+  };
+  // Loading State
+  if (loading) {
+    return (
+      <div role="status">
+        <svg
+          aria-hidden="true"
+          className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600"
+          viewBox="0 0 100 101"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+            fill="currentColor"
+          />
+          <path
+            d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+            fill="currentFill"
+          />
+        </svg>
+        <span className="sr-only">Loading...</span>
+      </div>
+    );
+  }
+
+  // Error State
+  if (error) {
+    return (
+      <div
+        style={{
+          padding: "20px",
+          color: "#d32f2f",
+          textAlign: "center",
+        }}
+      >
+        <h3>Error Loading Data</h3>
+        <p>{error}</p>
+        <p>Make sure the file exists at: {url}</p>
+        <button onClick={handleRetry} className="btn btn-primary">
+          Retry
+        </button>
+      </div>
+    );
+  }
+
+  // Empty State
+  if (data.length === 0) {
+    return (
+      <div
+        style={{
+          textAlign: "center",
+          padding: "40px",
+          color: "#6c757d",
+        }}
+      >
+        No data found in the CSV file
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white">
       <header className="absolute inset-x-0 top-0 z-50">
@@ -10,19 +98,15 @@ export default function App() {
         >
           <div className="flex lg:flex-1">
             <a href="#" className="-m-1.5 p-1.5">
-              <span className="sr-only">Your Company</span>
-              <img
-                alt=""
-                src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=600"
-                className="h-8 w-auto"
-              />
+              <span className="sr-only">DataVisyn</span>
+              <img alt="" src="./mygene.png" className="h-8 w-auto" />
             </a>
           </div>
           <div className="flex lg:hidden"></div>
 
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
             <a href="#" className="text-sm/6 font-semibold text-gray-900">
-              Log in <span aria-hidden="true">&rarr;</span>
+              About <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </nav>
@@ -33,58 +117,37 @@ export default function App() {
           <table className="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
             <thead className="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
               <tr>
-                <th scope="col" className="px-6 py-3">
-                  Product name
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Color
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Category
-                </th>
-                <th scope="col" className="px-6 py-3">
-                  Price
-                </th>
+                {headers.map((header: string, index: number) => (
+                  <th scope="col" className="px-6 py-3" key={index}>
+                    {header}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody>
-              <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                <th
-                  scope="row"
-                  className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+              {data.map((row, rowIndex: number) => (
+                <tr
+                  key={rowIndex}
+                  className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200"
                 >
-                  Apple MacBook Pro 17"
-                </th>
-                <td className="px-6 py-4">Silver</td>
-                <td className="px-6 py-4">Laptop</td>
-                <td className="px-6 py-4">$2999</td>
-              </tr>
-              <tr className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                <th
-                  scope="row"
-                  className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                >
-                  Microsoft Surface Pro
-                </th>
-                <td className="px-6 py-4">White</td>
-                <td className="px-6 py-4">Laptop PC</td>
-                <td className="px-6 py-4">$1999</td>
-              </tr>
-              <tr className="bg-white dark:bg-gray-800">
-                <th
-                  scope="row"
-                  className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                >
-                  Magic Mouse 2
-                </th>
-                <td className="px-6 py-4">Black</td>
-                <td className="px-6 py-4">Accessories</td>
-                <td className="px-6 py-4">$99</td>
-              </tr>
+                  {headers.map((header: string, cellIndex: number) => (
+                    <td
+                      key={cellIndex}
+                      className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                    >
+                      {row[header] !== null && row[header] !== undefined
+                        ? String(row[header])
+                        : null}
+                    </td>
+                  ))}
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default App;
