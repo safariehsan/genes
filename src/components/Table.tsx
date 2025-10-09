@@ -1,0 +1,48 @@
+import React from "react";
+import type { CSVRow } from "../hooks/useFetch";
+
+const Table = ({
+  headers,
+  data,
+  onRowClick,
+}: {
+  headers: string[];
+  data: CSVRow[];
+  onRowClick: (rowIndex: number) => void;
+}) => {
+  return (
+    <table className="w-full text-xs text-left rtl:text-right text-gray-500">
+      <thead className="text-xs text-gray-700 uppercase bg-blue-300 dark:bg-gray-700 dark:text-gray-400">
+        <tr>
+          {headers.map((header: string, index: number) => (
+            <th scope="col" className="px-6 py-3" key={index}>
+              {header}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((row, rowIndex: number) => (
+          <tr
+            onClick={() => onRowClick(rowIndex)}
+            key={rowIndex}
+            className="bg-white border-b border-gray-200 hover:bg-gray-100 hover:cursor-pointer duration-500 transition-all"
+          >
+            {headers.map((header: string, cellIndex: number) => (
+              <td
+                key={cellIndex}
+                className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+              >
+                {row[header] !== null && row[header] !== undefined
+                  ? String(row[header])
+                  : null}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+};
+
+export default Table;
