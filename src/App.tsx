@@ -1,8 +1,9 @@
 import { useState, useCallback, memo, useMemo } from "react";
 import { useFetch, type CSVRow } from "./hooks/useFetch";
-import Header from "./Header";
-import Modal from "./Modal";
+import Header from "./components/Header";
+import Modal from "./components/Modal";
 import "./App.css";
+import Table from "./components/Table";
 
 const url = "./genes_human.csv";
 const columnsToRemove = 2;
@@ -113,37 +114,11 @@ const App: React.FC<CSVDisplayProps> = () => {
       )}
       <div className="relative isolate px-6 pt-14 lg:px-8">
         <div className="relative overflow-x-auto shadow-lg rounded-lg">
-          <table className="w-full text-xs text-left rtl:text-right text-gray-500">
-            <thead className="text-xs text-gray-700 uppercase bg-blue-300 dark:bg-gray-700 dark:text-gray-400">
-              <tr>
-                {filteredHeaders.map((header: string, index: number) => (
-                  <th scope="col" className="px-6 py-3" key={index}>
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {filteredData.map((row, rowIndex: number) => (
-                <tr
-                  onClick={() => handleRowClick(rowIndex)}
-                  key={rowIndex}
-                  className="bg-white border-b border-gray-200 hover:bg-gray-100 hover:cursor-pointer duration-500 transition-all"
-                >
-                  {filteredHeaders.map((header: string, cellIndex: number) => (
-                    <td
-                      key={cellIndex}
-                      className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                    >
-                      {row[header] !== null && row[header] !== undefined
-                        ? String(row[header])
-                        : null}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <Table
+            headers={filteredHeaders}
+            data={filteredData}
+            onRowClick={handleRowClick}
+          />
           <br />
           <i>CSV Data ({totalRows.toLocaleString()} total rows)</i>
           <div className="m-4 flex items-center justify-center gap-4 bg-white">

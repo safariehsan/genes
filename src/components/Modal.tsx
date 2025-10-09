@@ -1,5 +1,5 @@
 import React from "react";
-import type { CSVRow } from "./hooks/useFetch";
+import type { CSVRow } from "../hooks/useFetch";
 // import Chart from "./Chart";
 import Vega from "./Vega";
 
