@@ -1,8 +1,5 @@
-import React from "react";
 import type { CSVRow } from "../hooks/useFetch";
-// import Chart from "./Chart";
-// import Vega from "./Vega";
-import Recharts from "./Recharts";
+import DropDownChart from "./DropDown";
 
 const Modal = ({
   data,
@@ -13,7 +10,6 @@ const Modal = ({
   show: boolean;
   setShow: (show: boolean) => void;
 }) => {
-  console.log("gene:", data);
   return (
     <div
       id="static-modal"
@@ -33,17 +29,17 @@ const Modal = ({
           </div>
           <div className="p-4 md:p-5 space-y-4">
             <div className="w-full flex flex-row p-4 text-left text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-              <ul className="border-r-indigo-300 border-r pr-4 w-1/2">
-                {Object.entries(data as CSVRow).map(([key, value], index) => (
-                  <li key={index} className="mb-3">
-                    <strong>{key}:</strong> {value}
-                  </li>
-                ))}
-              </ul>
+              <div className="">
+                <ul className="">
+                  {Object.entries(data as CSVRow).map(([key, value], index) => (
+                    <li key={index} className="mb-3">
+                      <strong>{key}:</strong> {value}
+                    </li>
+                  ))}
+                </ul>
+              </div>
               <div className="w-full pl-4">
-                {/* <Chart gene={data} /> */}
-                {/* <Vega gene={data} /> */}
-                <Recharts gene={data} />
+                <DropDownChart gene={data} />
               </div>
             </div>
           </div>

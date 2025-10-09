@@ -2,7 +2,7 @@ import React from "react";
 import ReactECharts from "echarts-for-react";
 import type { CSVRow } from "../hooks/useFetch";
 
-const Chart = ({ gene }: { gene: CSVRow | null }) => {
+const Echarts = ({ gene }: { gene: CSVRow | null }) => {
   const dataPoint = {
     name: gene!["Gene symbol"],
     value: [gene!["Chromosome"], gene!["Seq region start"]],
@@ -46,4 +46,4 @@ const Chart = ({ gene }: { gene: CSVRow | null }) => {
   return <ReactECharts option={option} style={{ height: 400 }} />;
 };
 
-export default Chart;
+export default Echarts;
