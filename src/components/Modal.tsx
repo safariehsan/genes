@@ -1,5 +1,6 @@
 import type { CSVRow } from "../hooks/useFetch";
-import DropDownChart from "./DropDown";
+import Chart from "./Chart";
+import GeneInfo from "./GeneInfo";
 
 const Modal = ({
   data,
@@ -21,26 +22,16 @@ const Modal = ({
       } overflow-y-auto backdrop-blur-xs overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full`}
     >
       <div className="relative p-4 w-full max-w-6xl max-h-full inline-block">
-        <div className="relative bg-gray-100 rounded-lg shadow-md dark:bg-gray-700 border border-gray-200">
+        <div className="relative bg-white rounded-lg shadow-md dark:bg-gray-700 border border-gray-200">
           <div className="flex items-center justify-between p-4 border-b border-b-blue-200 rounded-t bg-blue-100 border-gray-200">
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
               {data?.Biotype || "Gene Details"}
             </h3>
           </div>
           <div className="p-4 md:p-5 space-y-4">
-            <div className="w-full flex flex-row p-4 text-left text-gray-900 bg-white border border-gray-200 rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
-              <div className="">
-                <ul className="">
-                  {Object.entries(data as CSVRow).map(([key, value], index) => (
-                    <li key={index} className="mb-3">
-                      <strong>{key}:</strong> {value}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="w-full pl-4">
-                <DropDownChart gene={data} />
-              </div>
+            <div className="w-full flex flex-row text-left text-gray-900 bg-white rounded-lg dark:bg-gray-700 dark:border-gray-600 dark:text-white">
+              <GeneInfo gene={data} />
+              <Chart gene={data} />
             </div>
           </div>
           <div className="flex items-center justify-end p-2 border-t border-gray-100 bg-gray-200 rounded-b dark:border-gray-600">

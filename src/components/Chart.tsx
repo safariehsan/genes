@@ -4,7 +4,7 @@ import Recharts from "./Recharts";
 import Echarts from "./Echarts";
 import type { CSVRow } from "../hooks/useFetch";
 
-const DropDownChart = ({ gene }: { gene: CSVRow | null }) => {
+const Chart = ({ gene }: { gene: CSVRow | null }) => {
   const ChartLibrary = {
     RECHARTS: "recharts",
     ECHARTS: "echarts",
@@ -16,7 +16,7 @@ const DropDownChart = ({ gene }: { gene: CSVRow | null }) => {
     ChartLibrary.ECHARTS
   );
   return (
-    <div className="p-2 rounded-lg">
+    <div className="p-2 rounded-lg w-2/3">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-5">
         <div className="flex items-center gap-3">
           <span className="text-lg font-medium text-gray-700">
@@ -28,7 +28,7 @@ const DropDownChart = ({ gene }: { gene: CSVRow | null }) => {
             value={selectedLibrary}
             onChange={(e) => setSelectedLibrary(e.target.value as ChartLibrary)}
             className="px-4 py-2 border border-gray-300 rounded-lg bg-white text-gray-700 
-                     focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+                     focus:outline-none focus:border-transparent
                      transition duration-150 ease-in-out shadow-sm"
           >
             <option value={ChartLibrary.RECHARTS}>📊 Recharts</option>
@@ -71,4 +71,4 @@ const DropDownChart = ({ gene }: { gene: CSVRow | null }) => {
     </div>
   );
 };
-export default DropDownChart;
+export default Chart;
