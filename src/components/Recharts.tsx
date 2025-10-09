@@ -14,17 +14,6 @@ import {
 } from "recharts";
 import type { CSVRow } from "../hooks/useFetch";
 
-// interface GeneData {
-//   ensembl: string;
-//   geneSymbol: string;
-//   name: string;
-//   biotype: string;
-//   chromosome: string;
-//   start: number;
-//   end: number;
-//   length: number;
-// }
-
 interface SingleGeneChartsProps {
   gene: CSVRow | null;
 }
@@ -40,12 +29,6 @@ interface PositionData {
   position: string;
   value: number;
 }
-
-// interface BiotypeDistribution {
-//   name: string;
-//   value: number;
-//   color: string;
-// }
 
 const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
   // Data for gene length comparison (mock data for context)
@@ -68,45 +51,6 @@ const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
     { position: "End", value: Number(gene!["Seq region end"]) || 0 },
     // { position: "Length", value: gene!["Seq region length"] || 0 },
   ];
-
-  //   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
-
-  // Fixed Pie chart label function with proper typing
-  //   const renderCustomizedLabel = ({
-  //     cx,
-  //     cy,
-  //     midAngle,
-  //     innerRadius,
-  //     outerRadius,
-  //     percent,
-  //   }: {
-  //     cx: number;
-  //     cy: number;
-  //     midAngle: number;
-  //     innerRadius: number;
-  //     outerRadius: number;
-  //     percent: number;
-  //     name: string;
-  //   }) => {
-  //     const RADIAN = Math.PI / 180;
-  //     const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-  //     const x = cx + radius * Math.cos(-midAngle * RADIAN);
-  //     const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
-  //     return (
-  //       <text
-  //         x={x}
-  //         y={y}
-  //         fill="white"
-  //         textAnchor={x > cx ? "start" : "end"}
-  //         dominantBaseline="central"
-  //         fontSize={12}
-  //         fontWeight="bold"
-  //       >
-  //         {`${(percent * 100).toFixed(0)}%`}
-  //       </text>
-  //     );
-  //   };
 
   return (
     <div>
@@ -146,14 +90,7 @@ const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
         style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}
       >
         {/* Gene Length Comparison */}
-        <div
-          style={{
-            backgroundColor: "white",
-            padding: "20px",
-            borderRadius: "8px",
-            boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
-          }}
-        >
+        <div className="rounded-md shadow p-4 bg-gray-100">
           <h3 style={{ marginBottom: "15px", color: "#333" }}>
             Gene Length Comparison
           </h3>
