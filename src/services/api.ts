@@ -40,8 +40,6 @@ class Api {
         }
       );
 
-      console.log("GTEx API Response:", response.data);
-
       if (response.data.data && response.data.data.length > 0) {
         return response.data.data[0];
       }
@@ -49,25 +47,6 @@ class Api {
       return null;
     } catch (error) {
       console.error("GTEx API Error:", error);
-      throw this.handleError(error);
-    }
-  }
-
-  async searchMultipleGenes(geneIds: string[]): Promise<GTExGeneInfo[]> {
-    try {
-      const response = await axios.get<GTExApiResponse>(
-        `${this.baseURL}/reference/geneSearch`,
-        {
-          params: {
-            geneId: geneIds.join(","),
-          },
-          timeout: 10000,
-        }
-      );
-
-      return response.data.data || [];
-    } catch (error) {
-      console.error("GTEx API Error (multiple genes):", error);
       throw this.handleError(error);
     }
   }

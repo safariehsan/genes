@@ -1,4 +1,3 @@
-import React from "react";
 import type { CSVRow } from "../hooks/useFetch";
 import { VegaEmbed } from "react-vega";
 import type { VisualizationSpec } from "vega-embed";

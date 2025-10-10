@@ -1,4 +1,3 @@
-import React from "react";
 import ReactECharts from "echarts-for-react";
 import type { CSVRow } from "../hooks/useFetch";
 
@@ -37,7 +36,7 @@ const Echarts = ({ gene }: { gene: CSVRow | null }) => {
         data: [dataPoint],
         symbolSize: 30,
         itemStyle: {
-          color: gene?.Biotype === "Protein Coding" ? "#3b82f6" : "#22c55e", // blue for coding
+          color: gene?.Biotype === "Protein Coding" ? "#3b82f6" : "#22c55e",
         },
       },
     ],
