@@ -26,35 +26,38 @@ const GeneData: React.FC<GeneComponentProps> = ({ geneId }) => {
         <div className="space-y-4">
           <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
             <h3 className="text-md font-bold text-blue-800 mb-2">
-              {geneInfo.geneSymbol} - {geneInfo.geneType}
+              {geneInfo?.geneSymbol} - {geneInfo?.geneType}
             </h3>
-            <p className="text-blue-700 text-sm">{geneInfo.description}</p>
+            <p className="text-blue-700 text-sm">{geneInfo?.description}</p>
           </div>
 
           <div className="grid grid-cols-1 gap-2">
-            <InfoItem label="Gene Symbol" value={geneInfo.geneSymbol} />
-            <InfoItem label="Ensembl ID" value={geneInfo.gencodeId} />
+            <InfoItem label="Gene Symbol" value={geneInfo?.geneSymbol} />
+            <InfoItem label="Ensembl ID" value={geneInfo?.gencodeId} />
             <InfoItem
               label="Entrez Gene ID"
-              value={geneInfo.entrezGeneId.toString()}
+              value={geneInfo.entrezGeneId?.toString()}
             />
-            <InfoItem label="Chromosome" value={geneInfo.chromosome} />
-            <InfoItem label="Strand" value={geneInfo.strand} />
-            <InfoItem label="Gene Type" value={geneInfo.geneType} />
+            <InfoItem label="Chromosome" value={geneInfo?.chromosome} />
+            <InfoItem label="Strand" value={geneInfo?.strand} />
+            <InfoItem label="Gene Type" value={geneInfo?.geneType} />
             <InfoItem
               label="Start Position"
-              value={geneInfo.start.toLocaleString()}
+              value={geneInfo?.start.toLocaleString()}
             />
             <InfoItem
               label="End Position"
-              value={geneInfo.end.toLocaleString()}
+              value={geneInfo?.end.toLocaleString()}
             />
-            <InfoItem label="TSS" value={geneInfo.tss.toLocaleString()} />
-            <InfoItem label="Genome Build" value={geneInfo.genomeBuild} />
-            <InfoItem label="GENCODE Version" value={geneInfo.gencodeVersion} />
-            <InfoItem label="Data Source" value={geneInfo.dataSource} />
-            {geneInfo.geneStatus && (
-              <InfoItem label="Gene Status" value={geneInfo.geneStatus} />
+            <InfoItem label="TSS" value={geneInfo?.tss.toLocaleString()} />
+            <InfoItem label="Genome Build" value={geneInfo?.genomeBuild} />
+            <InfoItem
+              label="GENCODE Version"
+              value={geneInfo?.gencodeVersion}
+            />
+            <InfoItem label="Data Source" value={geneInfo?.dataSource} />
+            {geneInfo?.geneStatus && (
+              <InfoItem label="Gene Status" value={geneInfo?.geneStatus} />
             )}
           </div>
 
@@ -62,10 +65,10 @@ const GeneData: React.FC<GeneComponentProps> = ({ geneId }) => {
           <div className="bg-gray-50 rounded-lg p-4">
             <h4 className="font-semibold mb-2">Genomic Location Summary</h4>
             <p className="text-sm text-gray-600">
-              Located on {geneInfo.chromosome}, {geneInfo.strand} strand •
-              Position: {geneInfo.start.toLocaleString()} -{" "}
-              {geneInfo.end.toLocaleString()} • Length:{" "}
-              {(geneInfo.end - geneInfo.start).toLocaleString()} bp
+              Located on {geneInfo?.chromosome}, {geneInfo?.strand} strand •
+              Position: {geneInfo?.start.toLocaleString()} -{" "}
+              {geneInfo?.end.toLocaleString()} • Length:{" "}
+              {(geneInfo?.end - geneInfo?.start).toLocaleString()} bp
             </p>
           </div>
         </div>

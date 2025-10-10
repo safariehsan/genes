@@ -38,13 +38,12 @@ export const useFetch = (url: string, pageSize: number): UseCSVDataResult => {
         skipEmptyLines: true,
         step: (results) => {
           rowCount++;
-          // Capture headers from first row
           if (rowCount === 1 && results.meta.fields) {
             csvHeaders = results.meta.fields;
           }
         },
         complete: () => {
-          resolve({ headers: csvHeaders, totalRows: rowCount - 1 }); // -1 for header row
+          resolve({ headers: csvHeaders, totalRows: rowCount - 1 });
         },
         error: (error: Error) => {
           reject(error);
@@ -131,11 +130,11 @@ export const useFetch = (url: string, pageSize: number): UseCSVDataResult => {
     };
 
     initialize();
-  }, [url, getCSVMetadata, loadPage]);
+  }, [url, getCSVMetadata, loadPage, pageSize]);
 
   const totalPages = useMemo(() => {
-    return Math.ceil(totalRows / 50); // Assuming 50 items per page
-  }, [totalRows]);
+    return Math.ceil(totalRows / pageSize);
+  }, [totalRows, pageSize]);
 
   return {
     data,

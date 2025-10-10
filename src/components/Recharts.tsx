@@ -1,4 +1,3 @@
-// components/SingleGeneCharts.tsx
 import React from "react";
 import {
   BarChart,
@@ -31,9 +30,7 @@ interface PositionData {
 }
 
 const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
-  // Data for gene length comparison (mock data for context)
   const lengthComparisonData: LengthComparisonData[] = [
-    // { type: "Your Gene", length: gene.length, color: "#0088FE" },
     { type: "Average Gene", length: 30000, color: "#00C49F" },
     { type: "Short Gene", length: 5000, color: "#FFBB28" },
     { type: "Long Gene", length: 150000, color: "#FF8042" },
@@ -49,7 +46,6 @@ const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
   const positionData: PositionData[] = [
     { position: "Start", value: Number(gene!["Seq region start"]) || 0 },
     { position: "End", value: Number(gene!["Seq region end"]) || 0 },
-    // { position: "Length", value: gene!["Seq region length"] || 0 },
   ];
 
   return (

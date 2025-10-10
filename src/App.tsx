@@ -1,10 +1,11 @@
 import { useState, useCallback, memo, useMemo } from "react";
 import { useFetch, type CSVRow } from "./hooks/useFetch";
+import Pagination from "./components/Pagination";
+import Loading from "./components/Loading";
 import Header from "./components/Header";
 import Modal from "./components/Modal";
-import "./App.css";
 import Table from "./components/Table";
-import Loading from "./components/Loading";
+import "./App.css";
 
 const url = "./genes_human.csv";
 const columnsToRemove = 2;
@@ -41,7 +42,6 @@ const App: React.FC<CSVDisplayProps> = () => {
 
     const filteredHeaders = headers.slice(0, headers.length - columnsToRemove);
 
-    // More efficient: create the filtered data in one pass
     const filteredData = data.map((row) => {
       return filteredHeaders.reduce((acc, header) => {
         acc[header] = row[header];
@@ -100,29 +100,12 @@ const App: React.FC<CSVDisplayProps> = () => {
             data={filteredData}
             onRowClick={handleRowClick}
           />
-          <br />
           <i>CSV Data ({totalRows.toLocaleString()} total rows)</i>
-          <div className="m-4 flex items-center justify-center gap-4 bg-white">
-            <button
-              className={`${
-                currentPage === 1 ? "bg-gray-500 text-gray-300 cursor-text" : ""
-              }`}
-              disabled={currentPage === 1}
-              onClick={() => handlePageChange(currentPage - 1)}
-            >
-              Previous
-            </button>
-            <span> Page {currentPage} </span>
-            <button
-              className={`${
-                currentPage === totalPages ? "bg-gray-500 text-gray-300" : ""
-              }`}
-              disabled={currentPage === totalPages}
-              onClick={() => handlePageChange(currentPage + 1)}
-            >
-              Next
-            </button>
-          </div>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={totalPages}
+            handlePageChange={handlePageChange}
+          />
         </div>
       </div>
     </div>

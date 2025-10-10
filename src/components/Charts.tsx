@@ -1,13 +1,13 @@
 import { useState } from "react";
-import Vega from "./Vega";
 import Recharts from "./Recharts";
 import Echarts from "./Echarts";
+import Vega from "./Vega";
 import type { CSVRow } from "../hooks/useFetch";
 
-const Chart = ({ gene }: { gene: CSVRow | null }) => {
+const Charts = ({ gene }: { gene: CSVRow | null }) => {
   const ChartLibrary = {
-    RECHARTS: "recharts",
     ECHARTS: "echarts",
+    RECHARTS: "recharts",
     VEGA_LITE: "vega_lite",
   } as const;
 
@@ -31,8 +31,8 @@ const Chart = ({ gene }: { gene: CSVRow | null }) => {
                      focus:outline-none focus:border-transparent
                      transition duration-150 ease-in-out shadow-sm"
           >
-            <option value={ChartLibrary.RECHARTS}>📊 Recharts</option>
             <option value={ChartLibrary.ECHARTS}>📈 ECharts</option>
+            <option value={ChartLibrary.RECHARTS}>📊 Recharts</option>
             <option value={ChartLibrary.VEGA_LITE}>📋 Vega-Lite</option>
           </select>
         </div>
@@ -71,4 +71,4 @@ const Chart = ({ gene }: { gene: CSVRow | null }) => {
     </div>
   );
 };
-export default Chart;
+export default Charts;
