@@ -1,73 +1,71 @@
-# React + TypeScript + Vite
+#  Human Genes
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+datavisyn Coding Challenge
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Extract gene data from a CSV file.
+- Display fetched data in the Table with Pagination.
+- Display gene detail on a pop-up modal by clicking on each row.
+- Display gene data in 2 modes (short description & full description).
+- Display a dropdown to toggle between different types of charts.
+- Display Recharts/Echarts/VegaLite Charts for each single gene.
+- The app is completely component-based.
+- Use axios to fetch the details information for each gene using the GTEx api.
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Install the genes project with npm:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+  git clone [project-url]
+  cd genes
+  npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Run the genes project with npm:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+  npm run dev
 ```
+## Acknowledgements
+
+ Library used in this project:
+ - React.js 19 using Vite.
+ - TailwindCSS as the UI Library.
+ - Axios library for the api data-fetching
+ - Vega/VegsLite/VegaTooltip to display Vegalite chart.
+ - Recharts/Echarts to display the corresponding charts.
+  - Papaparse to parse & extract data from the CSV file to the React app.
+
+
+# Game City
+
+The project is deployed on Vercel as below:
+
+[Launch the project](https://gamecity.vercel.app/)
+
+
+
+## Authors
+
+- [@safariehsan](https://www.github.com/safariehsan)
+
+
+## Documentation
+
+I tried to follow the best practices of React.js app development.
+I used Git commands from the first step of my development.
+For each feature/component, I created a new branch, committed my changes, and pushed to the remote repo on my GitHub account.
+
+There are 3 main folders, services/components/hooks: 
+
+In the services folder, the api file is located, which is responsible for calling the search-gene api GET method, to get the data for single gene details information (using Ensembl field).
+
+
+In the components folder, obviously, there are the main components, like Modal, Table, Charts, ...
+
+In the hooks folder, there are 2 custom hooks, useInfo/useFetch. useFetch is responsible for fetching the data from the CSV file, using Papaparse lib. In the component, we only need to call this custom hook and pass 2 arguments: pageSize/URL. As the output, we will get data, loading/error state, ...
+And by using the useFetch custom hook, we can only send the geneId (Ensembl), and get all detailed information about this single gene on the GTEx api.
