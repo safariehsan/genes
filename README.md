@@ -20,7 +20,7 @@ datavisyn Coding Challenge
 Install the genes project with npm:
 
 ```bash
-  git clone [[project-url]](https://github.com/safariehsan/genes)
+  git clone https://github.com/safariehsan/genes
   cd genes
   npm install
 ```
@@ -40,12 +40,6 @@ Run the genes project with npm:
  - Recharts/Echarts to display the corresponding charts.
   - Papaparse to parse & extract data from the CSV file to the React app.
 
-
-# Game City
-
-The project is deployed on Vercel as below:
-
-[Launch the project](https://gamecity.vercel.app/)
 
 
 
