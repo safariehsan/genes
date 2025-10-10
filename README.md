@@ -20,7 +20,7 @@ datavisyn Coding Challenge
 Install the genes project with npm:
 
 ```bash
-  git clone [project-url]
+  git clone [[project-url]](https://github.com/safariehsan/genes)
   cd genes
   npm install
 ```
