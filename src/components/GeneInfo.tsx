@@ -4,6 +4,7 @@ import GeneData from "./GeneData";
 
 const GeneInfo = ({ gene }: { gene: CSVRow | null }) => {
   const [showDetails, setShowDetails] = React.useState(false);
+  console.log("gene: ", gene);
   const handleDetailsClick = () => {
     setShowDetails(!showDetails);
   };
