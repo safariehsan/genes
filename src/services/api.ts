@@ -1,37 +1,10 @@
 import axios from "axios";
-
-export interface GTExGeneInfo {
-  chromosome: string;
-  dataSource: string;
-  description: string;
-  end: number;
-  entrezGeneId: number;
-  gencodeId: string;
-  gencodeVersion: string;
-  geneStatus: string;
-  geneSymbol: string;
-  geneSymbolUpper: string;
-  geneType: string;
-  genomeBuild: string;
-  start: number;
-  strand: string;
-  tss: number;
-}
-
-export interface GTExGeneExpression {
-  tissueSiteDetailId: string;
-  ontologyId: string;
-  datasetId: string;
-  gencodeId: string;
-  geneSymbol: string;
-  unit: string;
-  subsetGroup: string;
-}
-
-export interface GTExApiResponse {
-  data: GTExGeneInfo[];
-}
-
+import type {
+  GTExApiResponse,
+  GTExApiResponseExpression,
+  GTExGeneExpression,
+  GTExGeneInfo,
+} from "../interfaces";
 class Api {
   private baseURL = "https://gtexportal.org/api/v2";
 
@@ -63,7 +36,7 @@ class Api {
 
   async getGeneExpression(geneId: string): Promise<GTExGeneExpression | null> {
     try {
-      const response = await axios.get<GTExApiResponse>(
+      const response = await axios.get<GTExApiResponseExpression>(
         `${this.baseURL}/expression/geneExpression`,
         {
           params: {

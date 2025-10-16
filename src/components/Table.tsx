@@ -1,4 +1,4 @@
-import type { CSVRow } from "../hooks/useFetch";
+import type { CSVGeneInfo } from "../interfaces";
 
 const Table = ({
   headers,
@@ -6,7 +6,7 @@ const Table = ({
   onRowClick,
 }: {
   headers: string[];
-  data: CSVRow[];
+  data: CSVGeneInfo[];
   onRowClick: (rowIndex: number) => void;
 }) => {
   return (

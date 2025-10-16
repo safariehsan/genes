@@ -1,12 +1,9 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import Papa from "papaparse";
-
-export interface CSVRow {
-  [key: string]: string | number | boolean;
-}
+import type { CSVGeneInfo } from "../interfaces";
 
 interface UseCSVDataResult {
-  data: CSVRow[];
+  data: CSVGeneInfo[];
   headers: string[];
   loading: boolean;
   error: string | null;
@@ -17,7 +14,7 @@ interface UseCSVDataResult {
 }
 
 export const useFetch = (url: string, pageSize: number): UseCSVDataResult => {
-  const [data, setData] = useState<CSVRow[]>([]);
+  const [data, setData] = useState<CSVGeneInfo[]>([]);
   const [headers, setHeaders] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +57,7 @@ export const useFetch = (url: string, pageSize: number): UseCSVDataResult => {
         setError(null);
 
         const startRow = (page - 1) * pageSize;
-        const pageData: CSVRow[] = [];
+        const pageData: CSVGeneInfo[] = [];
         let currentRow = 0;
 
         await new Promise<void>((resolve, reject) => {
@@ -79,7 +76,7 @@ export const useFetch = (url: string, pageSize: number): UseCSVDataResult => {
 
               // Add rows for current page
               if (results.data && pageData.length < pageSize) {
-                pageData.push(results.data as CSVRow);
+                pageData.push(results.data as CSVGeneInfo);
               }
 
               // Stop when we have enough rows

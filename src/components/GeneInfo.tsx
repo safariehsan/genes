@@ -1,10 +1,9 @@
 import React from "react";
-import type { CSVRow } from "../hooks/useFetch";
 import GeneData from "./GeneData";
+import type { CSVGeneInfo } from "../interfaces";
 
-const GeneInfo = ({ gene }: { gene: CSVRow | null }) => {
+const GeneInfo = ({ gene }: { gene: CSVGeneInfo }) => {
   const [showDetails, setShowDetails] = React.useState(false);
-  console.log("gene: ", gene);
   const handleDetailsClick = () => {
     setShowDetails(!showDetails);
   };
@@ -20,14 +19,16 @@ const GeneInfo = ({ gene }: { gene: CSVRow | null }) => {
           ) : (
             <div className="bg-white mt-4 p-5 rounded-lg shadow-sm border border-gray-200">
               <ul className="">
-                {Object.entries(gene as CSVRow).map(([key, value], index) => (
-                  <li
-                    key={index}
-                    className={`${index % 2 === 0 ? "bg-gray-100" : ""} p-3`}
-                  >
-                    <strong>{key}:</strong> {value}
-                  </li>
-                ))}
+                {Object.entries(gene as CSVGeneInfo).map(
+                  ([key, value], index) => (
+                    <li
+                      key={index}
+                      className={`${index % 2 === 0 ? "bg-gray-100" : ""} p-3`}
+                    >
+                      <strong>{key}:</strong> {value}
+                    </li>
+                  )
+                )}
               </ul>
             </div>
           )}

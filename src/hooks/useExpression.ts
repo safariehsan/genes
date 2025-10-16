@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { api } from "../services/api";
-import type { GTExGeneExpression } from "../services/api";
+import type { GTExGeneExpression } from "../interfaces";
 
-export const useExpression = (genecodeId: string) => {
+export const useExpression = (gencodeId: string) => {
   const [geneExpression, setGeneExpression] =
     useState<GTExGeneExpression | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -10,7 +10,7 @@ export const useExpression = (genecodeId: string) => {
 
   useEffect(() => {
     const fetchGeneInfo = async () => {
-      if (!genecodeId?.trim()) {
+      if (!gencodeId?.trim()) {
         setGeneExpression(null);
         return;
       }
@@ -19,8 +19,7 @@ export const useExpression = (genecodeId: string) => {
       setError(null);
 
       try {
-        const expression = await api.getGeneExpression(genecodeId);
-        // console.log("expression: ", expression);
+        const expression = await api.getGeneExpression(gencodeId);
         setGeneExpression(expression);
       } catch (err) {
         setError(
@@ -35,7 +34,7 @@ export const useExpression = (genecodeId: string) => {
     };
 
     fetchGeneInfo();
-  }, [genecodeId]);
+  }, [gencodeId]);
 
   return { geneExpression, loading, error };
 };

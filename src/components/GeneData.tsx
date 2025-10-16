@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useInfo } from "../hooks/useInfo";
-import { useExpression } from "../hooks/useExpression";
 import Loading from "./Loading";
 
 interface GeneComponentProps {
@@ -9,11 +8,6 @@ interface GeneComponentProps {
 
 const GeneData: React.FC<GeneComponentProps> = ({ geneId }) => {
   const { geneInfo, loading, error } = useInfo(geneId || "");
-  const { geneExpression } = useExpression(geneInfo?.gencodeId || "");
-
-  useEffect(() => {
-    console.log("geneEx: ", geneExpression);
-  }, [geneExpression]);
 
   return (
     <div className="p-6 bg-white rounded-lg shadow-md">
