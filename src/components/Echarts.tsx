@@ -1,7 +1,7 @@
 import ReactECharts from "echarts-for-react";
-import type { CSVRow } from "../hooks/useFetch";
+import type { CSVGeneInfo } from "../interfaces";
 
-const Echarts = ({ gene }: { gene: CSVRow | null }) => {
+const Echarts = ({ gene }: { gene: CSVGeneInfo | null }) => {
   const dataPoint = {
     name: gene!["Gene symbol"],
     value: [gene!["Chromosome"], gene!["Seq region start"]],

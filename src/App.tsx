@@ -1,6 +1,7 @@
 import { useState, useCallback, memo, useMemo } from "react";
-import { useFetch, type CSVRow } from "./hooks/useFetch";
 import Pagination from "./components/Pagination";
+import type { CSVGeneInfo } from "./interfaces";
+import { useFetch } from "./hooks/useFetch";
 import Loading from "./components/Loading";
 import Header from "./components/Header";
 import Modal from "./components/Modal";
@@ -16,7 +17,9 @@ interface CSVDisplayProps {
 const App: React.FC<CSVDisplayProps> = () => {
   const [pageSize] = useState(20);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedRowData, setSelectedRowData] = useState<CSVRow | null>(null);
+  const [selectedRowData, setSelectedRowData] = useState<CSVGeneInfo | null>(
+    null
+  );
   const {
     data,
     headers,
@@ -43,10 +46,11 @@ const App: React.FC<CSVDisplayProps> = () => {
     const filteredHeaders = headers.slice(0, headers.length - columnsToRemove);
 
     const filteredData = data.map((row) => {
-      return filteredHeaders.reduce((acc, header) => {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return filteredHeaders.reduce((acc: any, header: string) => {
         acc[header] = row[header];
         return acc;
-      }, {} as CSVRow);
+      }, {} as CSVGeneInfo);
     });
 
     return { filteredHeaders, filteredData };

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { api } from "../services/api";
-import type { GTExGeneInfo } from "../services/api";
+import type { GTExGeneInfo } from "../interfaces";
 
 export const useInfo = (geneId: string) => {
   const [geneInfo, setGeneInfo] = useState<GTExGeneInfo | null>(null);

@@ -11,10 +11,10 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import type { CSVRow } from "../hooks/useFetch";
+import type { CSVGeneInfo } from "../interfaces";
 
 interface SingleGeneChartsProps {
-  gene: CSVRow | null;
+  gene: CSVGeneInfo | null;
 }
 
 // Define types for chart data
@@ -51,7 +51,7 @@ const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
   return (
     <div>
       <h2 style={{ marginBottom: "10px", color: "#333" }}>
-        Gene Details: {gene!["Gene symbol"] || gene!["Ensembl ID"]}
+        Gene Details: {gene!["Gene symbol"] || gene!["Ensembl"]}
       </h2>
       <p style={{ color: "#666", marginBottom: "30px", fontStyle: "italic" }}>
         {gene!["Name"]}
@@ -172,7 +172,7 @@ const Recharts: React.FC<SingleGeneChartsProps> = ({ gene }) => {
 };
 
 // Chromosome visualizer component
-const ChromosomeVisualizer: React.FC<{ gene: CSVRow }> = ({ gene }) => {
+const ChromosomeVisualizer: React.FC<{ gene: CSVGeneInfo }> = ({ gene }) => {
   const chromosomeLength = 250000000; // Approximate human chromosome length
   const geneStartPercent =
     (Number(gene!["Seq region start"]) / chromosomeLength) * 100;
@@ -188,10 +188,10 @@ const ChromosomeVisualizer: React.FC<{ gene: CSVRow }> = ({ gene }) => {
         style={{ display: "flex", alignItems: "center", marginBottom: "15px" }}
       >
         <span style={{ fontWeight: "bold", marginRight: "10px" }}>
-          Chromosome {gene.chromosome}:
+          Chromosome {gene["Chromosome"]}:
         </span>
         <span style={{ color: "#666", fontSize: "14px" }}>
-          {gene.start} - {gene.end} bp
+          {gene["Seq region start"]} - {gene["Seq region end"]} bp
         </span>
       </div>
 
@@ -218,9 +218,9 @@ const ChromosomeVisualizer: React.FC<{ gene: CSVRow }> = ({ gene }) => {
             border: "2px solid #0066CC",
             boxSizing: "border-box",
           }}
-          title={`${gene.geneSymbol || gene.ensembl}: ${gene.start} - ${
-            gene.end
-          } bp`}
+          title={`${gene["Gene symbol"] || gene["Ensembl"]}: ${
+            gene["Seq region start"]
+          } - ${gene["Seq region end"]} bp`}
         />
       </div>
 
@@ -249,8 +249,8 @@ const ChromosomeVisualizer: React.FC<{ gene: CSVRow }> = ({ gene }) => {
           border: "1px solid #91d5ff",
         }}
       >
-        <strong>{gene.geneSymbol || gene.ensembl}</strong> • {gene.length} bp •{" "}
-        {gene.biotype}
+        <strong>{gene["Gene symbol"] || gene["Ensembl"]}</strong> bp •{" "}
+        {gene["Biotype"]}
       </div>
     </div>
   );

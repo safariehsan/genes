@@ -1,4 +1,4 @@
-import type { CSVRow } from "../hooks/useFetch";
+import type { CSVGeneInfo } from "../interfaces";
 import Chart from "./Charts";
 import GeneInfo from "./GeneInfo";
 
@@ -7,7 +7,7 @@ const Modal = ({
   show,
   setShow,
 }: {
-  data: CSVRow | null;
+  data: CSVGeneInfo;
   show: boolean;
   setShow: (show: boolean) => void;
 }) => {

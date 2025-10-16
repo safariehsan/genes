@@ -2,13 +2,15 @@ import { useState } from "react";
 import Recharts from "./Recharts";
 import Echarts from "./Echarts";
 import Vega from "./Vega";
-import type { CSVRow } from "../hooks/useFetch";
+import Plotly from "./Plotly";
+import type { CSVGeneInfo } from "../interfaces";
 
-const Charts = ({ gene }: { gene: CSVRow | null }) => {
+const Charts = ({ gene }: { gene: CSVGeneInfo }) => {
   const ChartLibrary = {
     ECHARTS: "echarts",
     RECHARTS: "recharts",
     VEGA_LITE: "vega_lite",
+    PLOTLY: "plotly",
   } as const;
 
   type ChartLibrary = (typeof ChartLibrary)[keyof typeof ChartLibrary];
@@ -34,6 +36,7 @@ const Charts = ({ gene }: { gene: CSVRow | null }) => {
             <option value={ChartLibrary.ECHARTS}>📈 ECharts</option>
             <option value={ChartLibrary.RECHARTS}>📊 Recharts</option>
             <option value={ChartLibrary.VEGA_LITE}>📋 Vega-Lite</option>
+            <option value={ChartLibrary.PLOTLY}>📉 Plotly</option>
           </select>
         </div>
       </div>
@@ -65,6 +68,15 @@ const Charts = ({ gene }: { gene: CSVRow | null }) => {
               <span>📋</span> Vega-Lite Specification
             </h3>
             <Vega gene={gene} />
+          </div>
+        )}
+
+        {selectedLibrary === ChartLibrary.PLOTLY && (
+          <div className="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
+            <h3 className="text-lg font-semibold mb-4 text-gray-800 flex items-center gap-2">
+              <span>📉</span> Plotly Visualization
+            </h3>
+            <Plotly gene={gene} />
           </div>
         )}
       </div>
