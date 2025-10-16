@@ -21,7 +21,8 @@ const Table = ({
         </tr>
       </thead>
       <tbody>
-        {data.map((row, rowIndex: number) => (
+        {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+        {data.map((row: any, rowIndex: number) => (
           <tr
             onClick={() => onRowClick(rowIndex)}
             key={rowIndex}

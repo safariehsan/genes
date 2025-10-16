@@ -44,8 +44,8 @@ const App: React.FC<CSVDisplayProps> = () => {
     }
 
     const filteredHeaders = headers.slice(0, headers.length - columnsToRemove);
-
-    const filteredData = data.map((row) => {
+    {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+    const filteredData = data.map((row: any) => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       return filteredHeaders.reduce((acc: any, header: string) => {
         acc[header] = row[header];
