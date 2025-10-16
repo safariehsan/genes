@@ -18,6 +18,16 @@ export interface GTExGeneInfo {
   tss: number;
 }
 
+export interface GTExGeneExpression {
+  tissueSiteDetailId: string;
+  ontologyId: string;
+  datasetId: string;
+  gencodeId: string;
+  geneSymbol: string;
+  unit: string;
+  subsetGroup: string;
+}
+
 export interface GTExApiResponse {
   data: GTExGeneInfo[];
 }
@@ -32,6 +42,32 @@ class Api {
         {
           params: {
             geneId: geneId,
+          },
+          timeout: 10000,
+          headers: {
+            Accept: "application/json",
+          },
+        }
+      );
+
+      if (response.data.data && response.data.data.length > 0) {
+        return response.data.data[0];
+      }
+
+      return null;
+    } catch (error) {
+      console.error("GTEx API Error:", error);
+      throw this.handleError(error);
+    }
+  }
+
+  async getGeneExpression(geneId: string): Promise<GTExGeneExpression | null> {
+    try {
+      const response = await axios.get<GTExApiResponse>(
+        `${this.baseURL}/expression/geneExpression`,
+        {
+          params: {
+            gencodeId: geneId,
           },
           timeout: 10000,
           headers: {
