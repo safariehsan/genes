@@ -14,7 +14,7 @@ class Api {
         `${this.baseURL}/reference/geneSearch`,
         {
           params: {
-            geneId: geneId,
+            geneId,
           },
           timeout: 10000,
           headers: {
@@ -34,13 +34,15 @@ class Api {
     }
   }
 
-  async getGeneExpression(geneId: string): Promise<GTExGeneExpression | null> {
+  async getGeneExpression(
+    gencodeId: string
+  ): Promise<GTExGeneExpression | null> {
     try {
       const response = await axios.get<GTExApiResponseExpression>(
         `${this.baseURL}/expression/geneExpression`,
         {
           params: {
-            gencodeId: geneId,
+            gencodeId,
           },
           timeout: 10000,
           headers: {

@@ -1,9 +1,9 @@
-import React from "react";
+import { useState } from "react";
 import GeneData from "./GeneData";
 import type { CSVGeneInfo } from "../interfaces";
 
 const GeneInfo = ({ gene }: { gene: CSVGeneInfo }) => {
-  const [showDetails, setShowDetails] = React.useState(false);
+  const [showDetails, setShowDetails] = useState(false);
   const handleDetailsClick = () => {
     setShowDetails(!showDetails);
   };

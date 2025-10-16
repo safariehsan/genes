@@ -7,15 +7,15 @@ import type { CSVGeneInfo } from "../interfaces";
 
 const Charts = ({ gene }: { gene: CSVGeneInfo }) => {
   const ChartLibrary = {
+    PLOTLY: "plotly",
     ECHARTS: "echarts",
     RECHARTS: "recharts",
     VEGA_LITE: "vega_lite",
-    PLOTLY: "plotly",
   } as const;
 
   type ChartLibrary = (typeof ChartLibrary)[keyof typeof ChartLibrary];
   const [selectedLibrary, setSelectedLibrary] = useState<ChartLibrary>(
-    ChartLibrary.ECHARTS
+    ChartLibrary.PLOTLY
   );
   return (
     <div className="p-2 rounded-lg w-2/3">
@@ -33,10 +33,10 @@ const Charts = ({ gene }: { gene: CSVGeneInfo }) => {
                      focus:outline-none focus:border-transparent
                      transition duration-150 ease-in-out shadow-sm"
           >
+            <option value={ChartLibrary.PLOTLY}>📉 Plotly</option>
             <option value={ChartLibrary.ECHARTS}>📈 ECharts</option>
             <option value={ChartLibrary.RECHARTS}>📊 Recharts</option>
             <option value={ChartLibrary.VEGA_LITE}>📋 Vega-Lite</option>
-            <option value={ChartLibrary.PLOTLY}>📉 Plotly</option>
           </select>
         </div>
       </div>
