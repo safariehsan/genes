@@ -105,13 +105,6 @@ const Plotly = ({ gene }: { gene: CSVGeneInfo }) => {
     ],
   };
 
-  //   const config = {
-  //     displayModeBar: true,
-  //     displaylogo: false,
-  //     modeBarButtonsToRemove: ["pan2d", "lasso2d", "select2d"],
-  //     responsive: true,
-  //   };
-
   return (
     <div className="gene-expression-chart">
       {/* Statistics Summary */}
@@ -146,7 +139,6 @@ const Plotly = ({ gene }: { gene: CSVGeneInfo }) => {
       <Plot
         data={plotData}
         layout={layout}
-        // config={config}
         style={{ width: "100%", height: "100%" }}
       />
 

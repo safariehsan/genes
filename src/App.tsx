@@ -15,7 +15,7 @@ interface CSVDisplayProps {
 }
 
 const App: React.FC<CSVDisplayProps> = () => {
-  const [pageSize] = useState(20);
+  const [pageSize, setPageSize] = useState(20);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRowData, setSelectedRowData] = useState<CSVGeneInfo | null>(
     null
@@ -92,7 +92,7 @@ const App: React.FC<CSVDisplayProps> = () => {
       <Header />
       {isModalOpen && (
         <Modal
-          data={selectedRowData}
+          data={selectedRowData as CSVGeneInfo}
           show={isModalOpen}
           setShow={setIsModalOpen}
         />
@@ -105,6 +105,18 @@ const App: React.FC<CSVDisplayProps> = () => {
             onRowClick={handleRowClick}
           />
           <i>CSV Data ({totalRows.toLocaleString()} total rows)</i>
+          <select
+            name="pageSize"
+            title="pageSize"
+            value={pageSize}
+            onChange={(e) => setPageSize(Number(e.target.value))}
+            className="px-2 ml-4 border border-gray-300 rounded-md bg-gray-100 text-gray-700 
+                     transition duration-150 ease-in-out shadow-lg"
+          >
+            <option value={20}>20</option>
+            <option value={50}>50</option>
+            <option value={100}>100</option>
+          </select>
           <Pagination
             currentPage={currentPage}
             totalPages={totalPages}
