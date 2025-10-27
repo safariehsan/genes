@@ -1,6 +1,6 @@
 #  Human Genes
 
-datavisyn Coding Challenge
+Coding Challenge
 
 
 
